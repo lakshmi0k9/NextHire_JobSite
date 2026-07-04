@@ -1,0 +1,48 @@
+﻿@model IEnumerable<NextHire_JobSite.Models.MyApplicationView>
+
+@{
+    ViewBag.Title = "My Applications";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>My Applications</h2>
+
+<br />
+
+@if (Model != null && Model.Count() > 0)
+{
+    <table class="table table-bordered table-striped">
+        <tr>
+            <th>Job Title</th>
+            <th>Company</th>
+            <th>Resume</th>
+            <th>Applied Date</th>
+            <th>Status</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.JobTitle</td>
+                <td>@item.CompanyName</td>
+                <td>
+                    <a href="@Url.Content("~/Resumes/" + item.Resume)" target="_blank">
+                        View Resume
+                    </a>
+                </td>
+                <td>
+                    @(item.AppliedDate.HasValue ? item.AppliedDate.Value.ToShortDateString() : "")
+                </td>
+                <td>@item.AppStatus</td>
+            </tr>
+        }
+    </table>
+}
+else
+{
+    <h3>No applications found.</h3>
+}
+
+<a href="/Account/Logout_Pageload">
+    Logout
+</a>

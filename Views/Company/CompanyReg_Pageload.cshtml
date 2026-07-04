@@ -1,0 +1,64 @@
+﻿@model NextHire_JobSite.Models.CompanyDetails
+@{
+    ViewBag.Title = "CompanyReg_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using (Html.BeginForm("CompanyReg_Click", "Company", FormMethod.Post))
+{
+    <h1 class="auth-title">Company Registration</h1>
+
+    <div class="form-group">
+        <label class="heading">Company Name</label><br />
+        @Html.TextBoxFor(m => m.CName)
+        @Html.ValidationMessageFor(m => m.CName)
+    </div>
+    <div class="form-group">
+        <label class="heading">Location</label><br />
+        @Html.TextBoxFor(m => m.CLocation)
+        @Html.ValidationMessageFor(m => m.CLocation)
+    </div>
+    <div class="form-group">
+        <label class="heading">Website</label><br />
+        @Html.TextBoxFor(m => m.CWebsite)
+        @Html.ValidationMessageFor(m => m.CWebsite)
+    </div>
+    <div class="form-group">
+        <label class="heading">EmailID</label><br />
+        @Html.TextBoxFor(m => m.CEmail)
+        @Html.ValidationMessageFor(m => m.CEmail)
+    </div>
+    <div class="form-group">
+        <label class="heading">Phone</label><br />
+        @Html.TextBoxFor(m => m.CPhone)
+        @Html.ValidationMessageFor(m => m.CPhone)
+    </div>
+    <div class="form-group">
+        <label class="heading">Username</label><br />
+        @Html.TextBoxFor(m => m.CUserID)
+        @Html.ValidationMessageFor(m => m.CUserID)
+    </div>
+
+    <div class="form-group">
+        <label class="heading">Password</label><br />
+        @Html.PasswordFor(m => m.CPassword)
+        @Html.ValidationMessageFor(m => m.CPassword)
+    </div>
+
+    <div class="form-group">
+        <label class="heading">Confirm Password</label><br />
+        @Html.PasswordFor(m => m.ConfrmPswd)
+        @Html.ValidationMessageFor(m => m.ConfrmPswd)
+    </div>
+
+    <input type="submit" value="Register" class="but" />
+    <br />
+    <span style="color:black;">
+        @Html.DisplayFor(m => m.Msg)
+    </span>
+
+    <div class="login-link">
+        @Html.ActionLink("Login Here", "Login_Pageload", "Account", null, new { style = "color:red;" })
+    </div>
+}
+

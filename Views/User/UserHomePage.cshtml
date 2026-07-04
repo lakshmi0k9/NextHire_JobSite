@@ -1,0 +1,173 @@
+﻿@model NextHire_JobSite.Models.JobSearch
+@{
+    ViewBag.Title = "UserHomePage";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Welcome to NextHire @Session["uname"]</h1>
+
+@*<h2>@Session["uname"]</h2>*@
+
+@if (TempData["msg"] != null)
+{
+    <div style="color:green; font-weight:bold; margin-bottom:15px;">
+        @TempData["msg"]
+    </div>
+}
+
+<br />
+<br />
+<div class="search-section">
+
+    @using (Html.BeginForm("Search_Click", "User", FormMethod.Post))
+    {
+        @Html.TextBoxFor(m => m.insertse.JobTitle,
+            new { @class = "search-box", placeholder = "Job Title" })
+
+        @Html.TextBoxFor(m => m.insertse.RequiredSkills,
+            new { @class = "search-box", placeholder = "Skills" })
+
+        @Html.TextBoxFor(m => m.insertse.JobLocation,
+            new { @class = "search-box", placeholder = "Location" })
+
+        @Html.TextBoxFor(m => m.insertse.RequiredExp,
+            new { @class = "search-box", placeholder = "Experience" })
+
+        <input type="submit" value="Search" class="search-btn" />
+    }
+
+</div>
+
+<br />
+
+@if (Model.selectjob != null && Model.selectjob.Count > 0)
+{
+    foreach (var item in Model.selectjob)
+    {
+        <div class="job-card">
+
+            <h3>@item.JobTitle</h3>
+            <br />
+            <p>
+                <b>Description :</b>
+                @item.JobDescription
+            </p>
+
+            <p>
+                <b>Skills :</b>
+                @item.RequiredSkills
+            </p>
+
+            <p>
+                <b>Experience :</b>
+                @item.RequiredExp
+            </p>
+
+            <p>
+                <b>Location :</b>
+                @item.JobLocation
+            </p>
+
+            <p>
+                <b>Salary :</b>
+                ₹ @item.Salary
+            </p>
+
+            <p>
+                <b>Last Date :</b>
+                @item.LastDateToApply.ToShortDateString()
+            </p>
+
+            @if (Session["RegID"] != null)
+            {
+                <a href="@Url.Action("Application_Pageload", "Application", new { jobId = item.JobID })"
+                   class="btn btn-success">
+                    Apply Now
+                </a>
+            }
+            else
+            {
+                <a href="@Url.Action("Login_Pageload", "Account")"
+                   class="btn btn-secondary">
+                    Login to Apply
+                </a>
+            }
+
+        </div>
+
+        <br />
+    }
+}
+else
+{
+    <h3>No Jobs Available.</h3>
+}
+
+@Html.ActionLink("My Applications", "MyApplications", "Application", null, new { @class = "btn btn-primary" })
+
+
+<a href="/Account/Logout_Pageload">
+    Logout
+</a>
+
+<style>
+
+    .container {
+        width: 90%;
+        margin: auto;
+    }
+
+    .search-section form {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+        flex-wrap: nowrap; /* keeps everything on one line */
+    }
+
+    .search-box {
+        width: 180px;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+    .search-btn {
+        padding: 10px 20px;
+        background: #0d6efd;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .form-control {
+        width: 220px;
+        padding: 10px;
+        margin: 5px;
+    }
+
+    .job-card {
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0px 2px 6px rgba(0,0,0,.15);
+    }
+
+        .job-card h3 {
+            color: #0056b3;
+        }
+
+    .btn {
+        padding: 8px 20px;
+    }
+
+    .btn-success {
+        background: green;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+    }
+</style>

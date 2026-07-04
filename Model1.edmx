@@ -1,0 +1,547 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="jobportalDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ApplicationTab">
+          <Key>
+            <PropertyRef Name="AppID" />
+          </Key>
+          <Property Name="AppID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="JobID" Type="int" Nullable="false" />
+          <Property Name="UserID" Type="int" Nullable="false" />
+          <Property Name="Resume" Type="nvarchar" MaxLength="250" Nullable="false" />
+          <Property Name="AppStatus" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="AppliedDate" Type="date" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CompanyTab">
+          <Key>
+            <PropertyRef Name="CmpID" />
+          </Key>
+          <Property Name="CmpID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="CLocation" Type="varchar" MaxLength="150" Nullable="false" />
+          <Property Name="CWebsite" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="CMailID" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="CPhone" Type="bigint" Nullable="false" />
+          <Property Name="RegId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="JobDetailsTab">
+          <Key>
+            <PropertyRef Name="JobID" />
+          </Key>
+          <Property Name="JobID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CmpID" Type="int" Nullable="false" />
+          <Property Name="JobTitle" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="JobDesc" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="ReqSkills" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="LastDateToApply" Type="date" Nullable="false" />
+          <Property Name="JobLocation" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Salary" Type="int" Nullable="false" />
+          <Property Name="JobStatus" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="JobExperience" Type="nvarchar" MaxLength="10" />
+        </EntityType>
+        <EntityType Name="LogInTab">
+          <Key>
+            <PropertyRef Name="LogID" />
+          </Key>
+          <Property Name="LogID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RegID" Type="int" Nullable="false" />
+          <Property Name="Username" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="LogInType" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="UserTab">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UName" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="UAddr" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="UGender" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="UMailID" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="UQuali" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="USkills" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="UExp" Type="int" Nullable="false" />
+          <Property Name="UPhone" Type="bigint" Nullable="false" />
+          <Property Name="UPhoto" Type="varchar" MaxLength="500" Nullable="false" />
+          <Property Name="RegId" Type="int" />
+        </EntityType>
+        <Function Name="sp_applicationcheck" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="jobid" Type="int" Mode="In" />
+          <Parameter Name="uid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_applicationinsert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="jobid" Type="int" Mode="In" />
+          <Parameter Name="uid" Type="int" Mode="In" />
+          <Parameter Name="resume" Type="nvarchar" Mode="In" />
+          <Parameter Name="appstatus" Type="varchar" Mode="In" />
+          <Parameter Name="appdate" Type="date" Mode="In" />
+        </Function>
+        <Function Name="sp_cmpinsert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="cna" Type="varchar" Mode="In" />
+          <Parameter Name="cloc" Type="varchar" Mode="In" />
+          <Parameter Name="cweb" Type="varchar" Mode="In" />
+          <Parameter Name="cmail" Type="varchar" Mode="In" />
+          <Parameter Name="cphn" Type="bigint" Mode="In" />
+          <Parameter Name="regid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_GetCompanybyID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="regid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_GetJobById" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="jobid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_GetLogType" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="una" Type="nvarchar" Mode="In" />
+          <Parameter Name="pswd" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_GetRegId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="una" Type="nvarchar" Mode="In" />
+          <Parameter Name="pswd" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_GetUserByRegID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="regid" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_jobinsert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="cmpid" Type="int" Mode="In" />
+          <Parameter Name="jobtitle" Type="nvarchar" Mode="In" />
+          <Parameter Name="jobdes" Type="nvarchar" Mode="In" />
+          <Parameter Name="reqskills" Type="nvarchar" Mode="In" />
+          <Parameter Name="lastdate" Type="date" Mode="In" />
+          <Parameter Name="jobloc" Type="nvarchar" Mode="In" />
+          <Parameter Name="salary" Type="int" Mode="In" />
+          <Parameter Name="jobstatus" Type="varchar" Mode="In" />
+          <Parameter Name="jobexp" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_login" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="uname" Type="nvarchar" Mode="In" />
+          <Parameter Name="pswd" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_loginsert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="regid" Type="int" Mode="In" />
+          <Parameter Name="userna" Type="nvarchar" Mode="In" />
+          <Parameter Name="pswd" Type="nvarchar" Mode="In" />
+          <Parameter Name="logtyp" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="sp_maxIDLogin" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_searchjobs" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="qry" Type="nvarchar(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_selectjobs" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <Function Name="sp_userinsert" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="una" Type="varchar" Mode="In" />
+          <Parameter Name="uadr" Type="varchar" Mode="In" />
+          <Parameter Name="ugen" Type="varchar" Mode="In" />
+          <Parameter Name="umail" Type="varchar" Mode="In" />
+          <Parameter Name="uqual" Type="varchar" Mode="In" />
+          <Parameter Name="uskills" Type="varchar" Mode="In" />
+          <Parameter Name="uexp" Type="int" Mode="In" />
+          <Parameter Name="uphn" Type="bigint" Mode="In" />
+          <Parameter Name="uphoto" Type="varchar" Mode="In" />
+          <Parameter Name="regid" Type="int" Mode="In" />
+        </Function>
+        <EntityContainer Name="jobportalDBModelStoreContainer">
+          <EntitySet Name="ApplicationTab" EntityType="Self.ApplicationTab" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CompanyTab" EntityType="Self.CompanyTab" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="JobDetailsTab" EntityType="Self.JobDetailsTab" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LogInTab" EntityType="Self.LogInTab" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserTab" EntityType="Self.UserTab" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="jobportalDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="ApplicationTab">
+          <Key>
+            <PropertyRef Name="AppID" />
+          </Key>
+          <Property Name="AppID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="JobID" Type="Int32" Nullable="false" />
+          <Property Name="UserID" Type="Int32" Nullable="false" />
+          <Property Name="Resume" Type="String" MaxLength="250" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="AppStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="AppliedDate" Type="DateTime" Nullable="false" Precision="0" />
+        </EntityType>
+        <EntityType Name="CompanyTab">
+          <Key>
+            <PropertyRef Name="CmpID" />
+          </Key>
+          <Property Name="CmpID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CLocation" Type="String" MaxLength="150" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CWebsite" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CMailID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="CPhone" Type="Int64" Nullable="false" />
+          <Property Name="RegId" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="JobDetailsTab">
+          <Key>
+            <PropertyRef Name="JobID" />
+          </Key>
+          <Property Name="JobID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CmpID" Type="Int32" Nullable="false" />
+          <Property Name="JobTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="JobDesc" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ReqSkills" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LastDateToApply" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="JobLocation" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Salary" Type="Int32" Nullable="false" />
+          <Property Name="JobStatus" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="JobExperience" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="LogInTab">
+          <Key>
+            <PropertyRef Name="LogID" />
+          </Key>
+          <Property Name="LogID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="Username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LogInType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="UserTab">
+          <Key>
+            <PropertyRef Name="UserID" />
+          </Key>
+          <Property Name="UserID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UName" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UAddr" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UGender" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UMailID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UQuali" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="USkills" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="UExp" Type="Int32" Nullable="false" />
+          <Property Name="UPhone" Type="Int64" Nullable="false" />
+          <Property Name="UPhoto" Type="String" MaxLength="500" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="RegId" Type="Int32" />
+        </EntityType>
+        <EntityContainer Name="jobportalDBEntities111" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ApplicationTabs" EntityType="Self.ApplicationTab" />
+          <EntitySet Name="CompanyTabs" EntityType="Self.CompanyTab" />
+          <EntitySet Name="JobDetailsTabs" EntityType="Self.JobDetailsTab" />
+          <EntitySet Name="LogInTabs" EntityType="Self.LogInTab" />
+          <EntitySet Name="UserTabs" EntityType="Self.UserTab" />
+          <FunctionImport Name="sp_applicationcheck" ReturnType="Collection(Int32)">
+            <Parameter Name="jobid" Mode="In" Type="Int32" />
+            <Parameter Name="uid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_applicationinsert">
+            <Parameter Name="jobid" Mode="In" Type="Int32" />
+            <Parameter Name="uid" Mode="In" Type="Int32" />
+            <Parameter Name="resume" Mode="In" Type="String" />
+            <Parameter Name="appstatus" Mode="In" Type="String" />
+            <Parameter Name="appdate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="sp_cmpinsert">
+            <Parameter Name="cna" Mode="In" Type="String" />
+            <Parameter Name="cloc" Mode="In" Type="String" />
+            <Parameter Name="cweb" Mode="In" Type="String" />
+            <Parameter Name="cmail" Mode="In" Type="String" />
+            <Parameter Name="cphn" Mode="In" Type="Int64" />
+            <Parameter Name="regid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetCompanybyID" ReturnType="Collection(jobportalDBModel.sp_GetCompanybyID_Result)">
+            <Parameter Name="regid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetJobById" ReturnType="Collection(jobportalDBModel.sp_GetJobById_Result)">
+            <Parameter Name="jobid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetLogType" ReturnType="Collection(String)">
+            <Parameter Name="una" Mode="In" Type="String" />
+            <Parameter Name="pswd" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetRegId" ReturnType="Collection(Int32)">
+            <Parameter Name="una" Mode="In" Type="String" />
+            <Parameter Name="pswd" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_GetUserByRegID" ReturnType="Collection(jobportalDBModel.sp_GetUserByRegID_Result)">
+            <Parameter Name="regid" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_jobinsert">
+            <Parameter Name="cmpid" Mode="In" Type="Int32" />
+            <Parameter Name="jobtitle" Mode="In" Type="String" />
+            <Parameter Name="jobdes" Mode="In" Type="String" />
+            <Parameter Name="reqskills" Mode="In" Type="String" />
+            <Parameter Name="lastdate" Mode="In" Type="DateTime" />
+            <Parameter Name="jobloc" Mode="In" Type="String" />
+            <Parameter Name="salary" Mode="In" Type="Int32" />
+            <Parameter Name="jobstatus" Mode="In" Type="String" />
+            <Parameter Name="jobexp" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_login" ReturnType="Collection(Int32)">
+            <Parameter Name="uname" Mode="In" Type="String" />
+            <Parameter Name="pswd" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_loginsert">
+            <Parameter Name="regid" Mode="In" Type="Int32" />
+            <Parameter Name="userna" Mode="In" Type="String" />
+            <Parameter Name="pswd" Mode="In" Type="String" />
+            <Parameter Name="logtyp" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_maxIDLogin" ReturnType="Collection(Int32)" />
+          <FunctionImport Name="sp_searchjobs" ReturnType="Collection(jobportalDBModel.sp_searchjobs_Result)">
+            <Parameter Name="qry" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_selectjobs" ReturnType="Collection(jobportalDBModel.sp_selectjobs_Result)" />
+          <FunctionImport Name="sp_userinsert">
+            <Parameter Name="una" Mode="In" Type="String" />
+            <Parameter Name="uadr" Mode="In" Type="String" />
+            <Parameter Name="ugen" Mode="In" Type="String" />
+            <Parameter Name="umail" Mode="In" Type="String" />
+            <Parameter Name="uqual" Mode="In" Type="String" />
+            <Parameter Name="uskills" Mode="In" Type="String" />
+            <Parameter Name="uexp" Mode="In" Type="Int32" />
+            <Parameter Name="uphn" Mode="In" Type="Int64" />
+            <Parameter Name="uphoto" Mode="In" Type="String" />
+            <Parameter Name="regid" Mode="In" Type="Int32" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="sp_GetCompanybyID_Result">
+          <Property Type="Int32" Name="CmpID" Nullable="false" />
+          <Property Type="String" Name="CName" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="CLocation" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="CWebsite" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="CMailID" Nullable="false" MaxLength="50" />
+          <Property Type="Int64" Name="CPhone" Nullable="false" />
+          <Property Type="Int32" Name="RegId" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="sp_GetJobById_Result">
+          <Property Type="Int32" Name="JobID" Nullable="false" />
+          <Property Type="Int32" Name="CmpID" Nullable="false" />
+          <Property Type="String" Name="JobTitle" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="JobDesc" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="ReqSkills" Nullable="false" MaxLength="150" />
+          <Property Type="DateTime" Name="LastDateToApply" Nullable="false" />
+          <Property Type="String" Name="JobLocation" Nullable="false" MaxLength="150" />
+          <Property Type="Int32" Name="Salary" Nullable="false" />
+          <Property Type="String" Name="JobStatus" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="JobExperience" Nullable="true" MaxLength="10" />
+        </ComplexType>
+        <ComplexType Name="sp_GetUserByRegID_Result">
+          <Property Type="Int32" Name="UserID" Nullable="false" />
+          <Property Type="String" Name="UName" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="UAddr" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="UGender" Nullable="false" MaxLength="20" />
+          <Property Type="String" Name="UMailID" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="UQuali" Nullable="false" MaxLength="100" />
+          <Property Type="String" Name="USkills" Nullable="false" MaxLength="100" />
+          <Property Type="Int32" Name="UExp" Nullable="false" />
+          <Property Type="Int64" Name="UPhone" Nullable="false" />
+          <Property Type="String" Name="UPhoto" Nullable="false" MaxLength="500" />
+          <Property Type="Int32" Name="RegId" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_searchjobs_Result">
+          <Property Type="Int32" Name="JobID" Nullable="false" />
+          <Property Type="Int32" Name="CmpID" Nullable="false" />
+          <Property Type="String" Name="JobTitle" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="JobDesc" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="ReqSkills" Nullable="false" MaxLength="150" />
+          <Property Type="DateTime" Name="LastDateToApply" Nullable="false" />
+          <Property Type="String" Name="JobLocation" Nullable="false" MaxLength="150" />
+          <Property Type="Int32" Name="Salary" Nullable="false" />
+          <Property Type="String" Name="JobStatus" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="JobExperience" Nullable="true" MaxLength="10" />
+        </ComplexType>
+        <ComplexType Name="sp_selectjobs_Result">
+          <Property Type="Int32" Name="JobID" Nullable="false" />
+          <Property Type="Int32" Name="CmpID" Nullable="false" />
+          <Property Type="String" Name="JobTitle" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="JobDesc" Nullable="false" MaxLength="150" />
+          <Property Type="String" Name="ReqSkills" Nullable="false" MaxLength="150" />
+          <Property Type="DateTime" Name="LastDateToApply" Nullable="false" />
+          <Property Type="String" Name="JobLocation" Nullable="false" MaxLength="150" />
+          <Property Type="Int32" Name="Salary" Nullable="false" />
+          <Property Type="String" Name="JobStatus" Nullable="false" MaxLength="50" />
+          <Property Type="String" Name="JobExperience" Nullable="true" MaxLength="10" />
+        </ComplexType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="jobportalDBModelStoreContainer" CdmEntityContainer="jobportalDBEntities111">
+          <EntitySetMapping Name="ApplicationTabs">
+            <EntityTypeMapping TypeName="jobportalDBModel.ApplicationTab">
+              <MappingFragment StoreEntitySet="ApplicationTab">
+                <ScalarProperty Name="AppID" ColumnName="AppID" />
+                <ScalarProperty Name="JobID" ColumnName="JobID" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="Resume" ColumnName="Resume" />
+                <ScalarProperty Name="AppStatus" ColumnName="AppStatus" />
+                <ScalarProperty Name="AppliedDate" ColumnName="AppliedDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CompanyTabs">
+            <EntityTypeMapping TypeName="jobportalDBModel.CompanyTab">
+              <MappingFragment StoreEntitySet="CompanyTab">
+                <ScalarProperty Name="CmpID" ColumnName="CmpID" />
+                <ScalarProperty Name="CName" ColumnName="CName" />
+                <ScalarProperty Name="CLocation" ColumnName="CLocation" />
+                <ScalarProperty Name="CWebsite" ColumnName="CWebsite" />
+                <ScalarProperty Name="CMailID" ColumnName="CMailID" />
+                <ScalarProperty Name="CPhone" ColumnName="CPhone" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="JobDetailsTabs">
+            <EntityTypeMapping TypeName="jobportalDBModel.JobDetailsTab">
+              <MappingFragment StoreEntitySet="JobDetailsTab">
+                <ScalarProperty Name="JobID" ColumnName="JobID" />
+                <ScalarProperty Name="CmpID" ColumnName="CmpID" />
+                <ScalarProperty Name="JobTitle" ColumnName="JobTitle" />
+                <ScalarProperty Name="JobDesc" ColumnName="JobDesc" />
+                <ScalarProperty Name="ReqSkills" ColumnName="ReqSkills" />
+                <ScalarProperty Name="LastDateToApply" ColumnName="LastDateToApply" />
+                <ScalarProperty Name="JobLocation" ColumnName="JobLocation" />
+                <ScalarProperty Name="Salary" ColumnName="Salary" />
+                <ScalarProperty Name="JobStatus" ColumnName="JobStatus" />
+                <ScalarProperty Name="JobExperience" ColumnName="JobExperience" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LogInTabs">
+            <EntityTypeMapping TypeName="jobportalDBModel.LogInTab">
+              <MappingFragment StoreEntitySet="LogInTab">
+                <ScalarProperty Name="LogID" ColumnName="LogID" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="LogInType" ColumnName="LogInType" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserTabs">
+            <EntityTypeMapping TypeName="jobportalDBModel.UserTab">
+              <MappingFragment StoreEntitySet="UserTab">
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="UName" ColumnName="UName" />
+                <ScalarProperty Name="UAddr" ColumnName="UAddr" />
+                <ScalarProperty Name="UGender" ColumnName="UGender" />
+                <ScalarProperty Name="UMailID" ColumnName="UMailID" />
+                <ScalarProperty Name="UQuali" ColumnName="UQuali" />
+                <ScalarProperty Name="USkills" ColumnName="USkills" />
+                <ScalarProperty Name="UExp" ColumnName="UExp" />
+                <ScalarProperty Name="UPhone" ColumnName="UPhone" />
+                <ScalarProperty Name="UPhoto" ColumnName="UPhoto" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_applicationcheck" FunctionName="jobportalDBModel.Store.sp_applicationcheck" />
+          <FunctionImportMapping FunctionImportName="sp_applicationinsert" FunctionName="jobportalDBModel.Store.sp_applicationinsert" />
+          <FunctionImportMapping FunctionImportName="sp_cmpinsert" FunctionName="jobportalDBModel.Store.sp_cmpinsert" />
+          <FunctionImportMapping FunctionImportName="sp_GetCompanybyID" FunctionName="jobportalDBModel.Store.sp_GetCompanybyID">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="jobportalDBModel.sp_GetCompanybyID_Result">
+                <ScalarProperty Name="CmpID" ColumnName="CmpID" />
+                <ScalarProperty Name="CName" ColumnName="CName" />
+                <ScalarProperty Name="CLocation" ColumnName="CLocation" />
+                <ScalarProperty Name="CWebsite" ColumnName="CWebsite" />
+                <ScalarProperty Name="CMailID" ColumnName="CMailID" />
+                <ScalarProperty Name="CPhone" ColumnName="CPhone" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetJobById" FunctionName="jobportalDBModel.Store.sp_GetJobById">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="jobportalDBModel.sp_GetJobById_Result">
+                <ScalarProperty Name="JobID" ColumnName="JobID" />
+                <ScalarProperty Name="CmpID" ColumnName="CmpID" />
+                <ScalarProperty Name="JobTitle" ColumnName="JobTitle" />
+                <ScalarProperty Name="JobDesc" ColumnName="JobDesc" />
+                <ScalarProperty Name="ReqSkills" ColumnName="ReqSkills" />
+                <ScalarProperty Name="LastDateToApply" ColumnName="LastDateToApply" />
+                <ScalarProperty Name="JobLocation" ColumnName="JobLocation" />
+                <ScalarProperty Name="Salary" ColumnName="Salary" />
+                <ScalarProperty Name="JobStatus" ColumnName="JobStatus" />
+                <ScalarProperty Name="JobExperience" ColumnName="JobExperience" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_GetLogType" FunctionName="jobportalDBModel.Store.sp_GetLogType" />
+          <FunctionImportMapping FunctionImportName="sp_GetRegId" FunctionName="jobportalDBModel.Store.sp_GetRegId" />
+          <FunctionImportMapping FunctionImportName="sp_GetUserByRegID" FunctionName="jobportalDBModel.Store.sp_GetUserByRegID">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="jobportalDBModel.sp_GetUserByRegID_Result">
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="UName" ColumnName="UName" />
+                <ScalarProperty Name="UAddr" ColumnName="UAddr" />
+                <ScalarProperty Name="UGender" ColumnName="UGender" />
+                <ScalarProperty Name="UMailID" ColumnName="UMailID" />
+                <ScalarProperty Name="UQuali" ColumnName="UQuali" />
+                <ScalarProperty Name="USkills" ColumnName="USkills" />
+                <ScalarProperty Name="UExp" ColumnName="UExp" />
+                <ScalarProperty Name="UPhone" ColumnName="UPhone" />
+                <ScalarProperty Name="UPhoto" ColumnName="UPhoto" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_jobinsert" FunctionName="jobportalDBModel.Store.sp_jobinsert" />
+          <FunctionImportMapping FunctionImportName="sp_login" FunctionName="jobportalDBModel.Store.sp_login" />
+          <FunctionImportMapping FunctionImportName="sp_loginsert" FunctionName="jobportalDBModel.Store.sp_loginsert" />
+          <FunctionImportMapping FunctionImportName="sp_maxIDLogin" FunctionName="jobportalDBModel.Store.sp_maxIDLogin" />
+          <FunctionImportMapping FunctionImportName="sp_searchjobs" FunctionName="jobportalDBModel.Store.sp_searchjobs">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="jobportalDBModel.sp_searchjobs_Result">
+                <ScalarProperty Name="JobID" ColumnName="JobID" />
+                <ScalarProperty Name="CmpID" ColumnName="CmpID" />
+                <ScalarProperty Name="JobTitle" ColumnName="JobTitle" />
+                <ScalarProperty Name="JobDesc" ColumnName="JobDesc" />
+                <ScalarProperty Name="ReqSkills" ColumnName="ReqSkills" />
+                <ScalarProperty Name="LastDateToApply" ColumnName="LastDateToApply" />
+                <ScalarProperty Name="JobLocation" ColumnName="JobLocation" />
+                <ScalarProperty Name="Salary" ColumnName="Salary" />
+                <ScalarProperty Name="JobStatus" ColumnName="JobStatus" />
+                <ScalarProperty Name="JobExperience" ColumnName="JobExperience" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_selectjobs" FunctionName="jobportalDBModel.Store.sp_selectjobs">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="jobportalDBModel.sp_selectjobs_Result">
+                <ScalarProperty Name="JobID" ColumnName="JobID" />
+                <ScalarProperty Name="CmpID" ColumnName="CmpID" />
+                <ScalarProperty Name="JobTitle" ColumnName="JobTitle" />
+                <ScalarProperty Name="JobDesc" ColumnName="JobDesc" />
+                <ScalarProperty Name="ReqSkills" ColumnName="ReqSkills" />
+                <ScalarProperty Name="LastDateToApply" ColumnName="LastDateToApply" />
+                <ScalarProperty Name="JobLocation" ColumnName="JobLocation" />
+                <ScalarProperty Name="Salary" ColumnName="Salary" />
+                <ScalarProperty Name="JobStatus" ColumnName="JobStatus" />
+                <ScalarProperty Name="JobExperience" ColumnName="JobExperience" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_userinsert" FunctionName="jobportalDBModel.Store.sp_userinsert" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

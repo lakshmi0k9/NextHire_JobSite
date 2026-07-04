@@ -1,0 +1,70 @@
+﻿@model IEnumerable<NextHire_JobSite.Models.CompanyApplicationView>
+
+@{
+    ViewBag.Title = "View Applications";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Applications Received</h2>
+
+<br />
+
+@if (Model != null && Model.Count() > 0)
+{
+    <table class="table table-bordered table-striped">
+        <tr>
+            <th>Job Title</th>
+            <th>Applicant Name</th>
+            <th>Resume</th>
+            <th>Applied Date</th>
+            <th>Status</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.JobTitle</td>
+                <td>@item.UserName</td>
+                <td>
+                    <a href="@Url.Content("~/Resumes/" + item.Resume)" target="_blank">
+                        View Resume
+                    </a>
+                </td>
+                <td>
+                    @(item.AppliedDate.HasValue ? item.AppliedDate.Value.ToShortDateString() : "")
+                </td>
+                <td>@item.AppStatus</td>
+                <td>
+                    @if (item.AppStatus == "Applied")
+                    {
+                        <a href="@Url.Action("UpdateApplicationStatus", "Application",
+                                 new { appid = item.AppID, status = "Accepted" })"
+                           class="btn btn-success btn-sm">
+                            Accept
+                        </a>
+
+                        <a href="@Url.Action("UpdateApplicationStatus", "Application",
+                                 new { appid = item.AppID, status = "Rejected" })"
+                           class="btn btn-danger btn-sm">
+                            Reject
+                        </a>
+                    }
+                    else
+                    {
+                        <span>No Action</span>
+                    }
+                </td>
+            </tr>
+        }
+    </table>
+}
+else
+{
+    <h3>No applications received yet.</h3>
+}
+
+<a href="/Account/Logout_Pageload">
+    Logout
+</a>
+
+

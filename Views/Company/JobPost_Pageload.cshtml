@@ -1,0 +1,87 @@
+﻿@model NextHire_JobSite.Models.JobDetails
+@{
+    ViewBag.Title = "JobPost_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section head {
+    <link rel="stylesheet" href="~/Content/Jobform.css" />
+}
+
+
+
+<div class="job-form-wrapper">
+
+    <div class="job-card">
+        <h2 class="title">Post a New Job</h2>
+
+        @using (Html.BeginForm("JobPost_Click", "CompanyHomePage", FormMethod.Post))
+        {
+            <div class="form-group">
+                <label class="hh">Job Title</label>
+                @Html.TextBoxFor(m => m.JobTitle, new { @class = "form-control", placeholder = "Enter job title" })
+                @Html.ValidationMessageFor(m => m.JobTitle, "", new { @class = "error" })
+            </div>
+
+            <div class="form-group">
+                <label class="hh">Job Description</label>
+                @Html.TextAreaFor(m => m.JobDescription, new { @class = "form-control", rows = 5, placeholder = "Enter job description..." })
+                @Html.ValidationMessageFor(m => m.JobDescription, "", new { @class = "error" })
+            </div>
+            <div class="form-group">
+                <label class="hh">Job Location</label>
+                @Html.TextBoxFor(m => m.JobLocation, new { @class = "form-control", rows = 5, placeholder = "Enter job location..." })
+                @Html.ValidationMessageFor(m => m.JobLocation, "", new { @class = "error" })
+            </div>
+
+            <div class="form-group">
+                <label class="hh">Salary</label>
+                @Html.TextBoxFor(m => m.Salary, new { @class = "form-control", rows = 5, placeholder = "Enter salary..." })
+                @Html.ValidationMessageFor(m => m.Salary, "", new { @class = "error" })
+            </div>
+
+            <!-- Skills -->
+            <div class="form-group">
+                <label class="hh">Required Skills</label>
+
+                <div class="checkbox-grid">
+                    @foreach (var item in Model.Reqskills)
+                    {
+                        <label class="checkbox-item">
+                            <input type="checkbox" value="@item.Value" name="selectedqualskills" />
+                            <span>@item.Text</span>
+                        </label>
+                    }
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half">
+                    <label class="hh">Experience (Years)</label>
+                    @Html.TextBoxFor(m => m.JobExperience, new { @class = "form-control", placeholder = "Eg: 2" })
+                    @Html.ValidationMessageFor(m => m.JobExperience, "", new { @class = "error" })
+                </div>
+
+                <div class="form-group half">
+                    <label class="hh">Last Date</label>
+                    @Html.TextBoxFor(m => m.LastDateToApply, new { @type = "date", @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.LastDateToApply, "", new { @class = "error" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Post Job" class="btn-primary" />
+            </div>
+
+            <div class="message">
+                @Html.DisplayFor(m => m.Message)
+            </div>
+
+            <div class="form-group">
+                @Html.ActionLink("← Back to Home", "CompanyHomePage", "CompanyHomePage", null, new { @class = "back-link" })
+            </div>
+        }
+    </div>
+
+</div>
+

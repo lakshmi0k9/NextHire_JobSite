@@ -1,0 +1,101 @@
+﻿@model NextHire_JobSite.Models.ApplicationDetails
+@{
+    ViewBag.Title = "Application_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container">
+
+    <h2>Submit your application here</h2>
+
+    <div class="job-card">
+
+        <h3>@Model.Jobdetails.JobTitle</h3>
+
+        <hr />
+
+        <p><b>Description :</b> @Model.Jobdetails.JobDescription</p>
+
+        <p><b>Required Skills :</b> @Model.Jobdetails.RequiredSkills</p>
+
+        <p><b>Experience :</b> @Model.Jobdetails.RequiredExp Years</p>
+
+        <p><b>Location :</b> @Model.Jobdetails.JobLocation</p>
+
+        <p><b>Salary :</b> ₹ @Model.Jobdetails.Salary</p>
+
+        <p>
+            <b>Apply Before :</b>
+            @Model.Jobdetails.LastDateToApply.ToShortDateString()
+        </p>
+
+    </div>
+
+</div>
+@using (Html.BeginForm("Application_Click",
+                       "Application",
+                       FormMethod.Post,
+                       new { enctype = "multipart/form-data" }))
+{
+    @Html.HiddenFor(m => m.JobID)
+
+    <div class="upload-card">
+
+        <h4>Upload Your Resume</h4>
+
+        <input type="file"
+               name="Resume"
+               class="form-control"
+               required />
+
+        <br />
+
+
+
+        <input type="submit"
+               value="Apply Now"
+               class="btn btn-success" />
+
+        <br />
+
+        <span style="color:green;">
+            @Model.Message
+        </span>
+
+    </div>
+}
+
+<style>
+.container{
+    width:80%;
+    margin:auto;
+}
+
+.job-card{
+
+    background:white;
+    border-radius:10px;
+    padding:25px;
+    margin-bottom:30px;
+    box-shadow:0 2px 8px rgba(0,0,0,.15);
+
+}
+
+.upload-card{
+
+    width:60%;
+    margin:auto;
+    padding:20px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    text-align:center;
+
+}
+
+.btn-success{
+
+    padding:10px 30px;
+
+}
+</style>
+

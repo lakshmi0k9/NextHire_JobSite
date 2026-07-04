@@ -1,0 +1,85 @@
+﻿@model NextHire_JobSite.Models.JobDetails
+
+@{
+    ViewBag.Title = "JobInsert_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Post New Job</h2>
+
+@using (Html.BeginForm("JobInsert_Click", "Job", FormMethod.Post))
+{
+    <div class="form-group">
+
+        <label>Job Title</label><br />
+        @Html.TextBoxFor(m => m.JobTitle, new { @class = "form-control" })
+        @Html.ValidationMessageFor(m => m.JobTitle)
+
+        <br />
+
+        <label>Job Description</label><br />
+        @Html.TextAreaFor(m => m.JobDescription,
+            new { @class = "form-control", rows = "5" })
+        @Html.ValidationMessageFor(m => m.JobDescription)
+
+        <br />
+
+        <label>Required Skills</label><br />
+
+        @foreach (var item in Model.Reqskills)
+        {
+            <label style="margin-right:15px;">
+                <input type="checkbox"
+                       name="selectedreqskills"
+                       value="@item.Value" />
+                @item.Text
+            </label>
+        }
+
+        <br /><br />
+
+        <label>Experience</label><br />
+        @Html.TextBoxFor(m => m.JobExperience,
+            new { @class = "form-control", placeholder = "Example : 2 Years" })
+
+        <br />
+
+        <label>Location</label><br />
+        @Html.TextBoxFor(m => m.JobLocation,
+            new { @class = "form-control" })
+
+        <br />
+
+        <label>Salary</label><br />
+        @Html.TextBoxFor(m => m.Salary,
+            new { @class = "form-control" })
+
+        <br />
+
+        <label>Last Date To Apply</label><br />
+        @Html.TextBoxFor(m => m.LastDateToApply,
+            new
+            {
+                @class = "form-control",
+                type = "date"
+            })
+        @Html.ValidationMessageFor(m => m.LastDateToApply)
+
+        <br />
+
+
+        <br />
+
+        <input type="submit"
+               value="Post Job"
+               class="btn btn-primary" />
+
+        <br /><br />
+
+        <span style="color:green;font-weight:bold;">
+            @Model.Message
+        </span>
+
+    </div>
+}
+

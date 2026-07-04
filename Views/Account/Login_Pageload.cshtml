@@ -1,0 +1,38 @@
+﻿@model NextHire_JobSite.Models.UserLogin
+@{
+    ViewBag.Title = "Login_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="login-page">
+    <div class="login-card">
+        <h2>Login</h2>
+
+        @using (Html.BeginForm("Login_Click", "Account", FormMethod.Post))
+        {
+            <div class="form-group">
+                <label>Username</label>
+                @Html.TextBoxFor(m => m.UserName, new { @class = "form-control", placeholder = "Username" })
+                @Html.ValidationMessageFor(m => m.UserName, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                @Html.PasswordFor(m => m.Password, new { @class = "form-control", placeholder = "Password" })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Login" class="login-btn" />
+            </div>
+
+            <div class="message-box">
+                @Html.DisplayFor(m => m.Message)
+            </div>
+
+            <div class="login-link">
+                @Html.ActionLink("New User?? Register Here", "HomePage", "Home", null, new { style = "color:white;" })
+            </div>
+        }
+    </div>
+</div>

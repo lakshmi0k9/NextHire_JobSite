@@ -1,0 +1,29 @@
+﻿
+@{
+    ViewBag.Title = "CompanyHomePage";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h1>Welcome to NextHire @Session["uname"]</h1>
+
+@*<h2>@Session["uname"]</h2>*@
+
+
+<br />
+
+@Html.ActionLink("Post New Job",
+                 "JobInsert_Pageload",
+                 "Job", null, new { @class = "btn btn-primary" })
+
+<br />
+<br />
+@Html.ActionLink("View Applications",
+    "ViewApplications", "Application", null, new { @class = "btn btn-primary" })
+<br />
+
+<a href="/Account/Logout_Pageload">
+    Logout
+</a>
+
+
+
