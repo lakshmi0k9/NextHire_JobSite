@@ -20,5 +20,3 @@ The application connects **job seekers** and **companies** through a single plat
   - View received applications
   - View uploaded resumes
   - Accept or reject applications
-**Lakshmi Krishna Kumar**  
-ASP.NET MVC / C# Academic Project – NextHire Job Portal
